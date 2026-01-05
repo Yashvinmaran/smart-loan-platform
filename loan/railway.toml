@@ -1,0 +1,21 @@
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+healthcheck = {
+  path = "/actuator/health",
+  interval = 30,
+  timeout = 10
+}
+
+[phases.setup]
+nixPkgs = ["curl", "jq"]
+
+[phases.install]
+cmds = ["./mvnw dependency:go-offline"]
+
+[phases.build]
+cmds = ["./mvnw clean package -DskipTests"]
+
+[start]
+cmd = "java -jar target/*.jar"

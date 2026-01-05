@@ -1,0 +1,66 @@
+version: '3.8'
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8
+    container_name: mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: loan_db
+      MYSQL_ROOT_PASSWORD: yashvin@12345
+      MYSQL_USER: root
+      MYSQL_PASSWORD: yashvin@12345
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - loan-network
+    command: --default-authentication-plugin=mysql_native_password
+
+  # Backend Spring Boot Application
+  springboot-app:
+    build: .
+    container_name: loan-service
+    ports:
+      - "9090:9090"
+    environment:
+      - SPRING_PROFILES_ACTIVE=production
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/loan_db
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=yashvin@12345
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_MAIL_HOST=smtp.gmail.com
+      - SPRING_MAIL_PORT=587
+      - SPRING_MAIL_USERNAME=yashvinmaran4@gmail.com
+      - SPRING_MAIL_PASSWORD=Yashvin@7828000583!@#$%^&*
+      - CLOUDINARY_CLOUD_NAME=dxnstu6zf
+      - CLOUDINARY_API_KEY=952724487813188
+      - CLOUDINARY_API_SECRET=D8S_r556DCTmoNQkIsPL64ulpg
+      - RAZORPAY_KEY=rzp_test_RJWzqFMI8r4FN6
+      - RAZORPAY_SECRET=013Nf1aHtYYd7JLjVb5NvTdC
+      - JWT_SECRET=iUHTAqlnGnT6jEGVD4p3k2RHW9DO2bPz7CNdrnjkNHjWdBvXwzQrhgzcx8fdS25bqWrw34bOEX9s5GC7q/yHbA==
+      - FILE_UPLOAD_DIR=uploads
+    depends_on:
+      - mysql
+    volumes:
+      - ./uploads:/app/uploads
+    networks:
+      - loan-network
+
+  # Frontend React Application
+  react-app:
+    build: ../loan-frontend
+    container_name: loan-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - springboot-app
+    networks:
+      - loan-network
+
+volumes:
+  mysql_data:
+
+networks:
+  loan-network:
+    driver: bridge

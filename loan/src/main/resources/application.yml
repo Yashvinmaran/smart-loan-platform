@@ -1,0 +1,50 @@
+spring:
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: yashvinmaran4@gmail.com
+    password: Yashvin@7828000583!@#$%^&*
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/loan_db
+    username: root
+    password: yashvin@12345
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+  main:
+    allow-circular-references: true
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+cloudinary:
+  cloud_name: dxnstu6zf
+  api_key: 952724487813188
+  api_secret: D8S_r556DCTmoNQkIsPL64ulpg
+
+razorpay:
+  key: rzp_test_RJWzqFMI8r4FN6
+  secret: 013Nf1aHtYYd7JLjVb5NvTdC
+
+jwt:
+  secret: iUHTAqlnGnT6jEGVD4p3k2RHW9DO2bPz7CNdrnjkNHjWdBvXwzQrhgzcx8fdS25bqWrw34bOEX9s5GC7q/yHbA==
+  expiration: 360000000
+file:
+  upload-dir: uploads
+
+#spring.servlet.multipart.max-file-size=50MB
+#  spring.servlet.multipart.max-request-size=50MB
